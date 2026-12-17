@@ -66,9 +66,11 @@ textarea{min-height:160px;resize:vertical}
 /* Ítems */
 .nota{background:var(--azul);border:2px solid var(--rosa);padding:12px 14px;border-radius:8px;font-size:18px;color:var(--arena);margin:0 0 4px}
 .item{border-top:2px solid var(--rosa);padding:20px 0 18px;scroll-margin-top:90px}
-.item:first-child{border-top:0;padding-top:6px}
+.items{margin-top:18px}
 .ih{margin-bottom:12px}
-.ih b{display:block;font-size:22px;line-height:1.25}
+.ih b{display:flex;align-items:flex-start;gap:10px;font-size:22px;line-height:1.25;color:var(--amarillo)}
+.num{flex:none;display:inline-flex;align-items:center;justify-content:center;width:34px;height:34px;border-radius:50%;background:var(--amarillo);color:var(--azul);font-size:19px;font-weight:700;margin-top:-2px}
+.ih small{padding-left:44px}
 .ih small{display:block;color:var(--arena);font-size:17px;margin-top:2px}
 .rel{margin:0 0 8px;font-size:17px;font-weight:600;color:var(--arena)}
 .star{display:block;width:100%;margin-top:10px;border:2px solid var(--rosa);background:transparent;color:var(--arena);border-radius:12px;min-height:52px;padding:8px 12px;font:700 18px "Source Sans 3",sans-serif;cursor:pointer}
@@ -147,7 +149,7 @@ footer a{color:var(--amarillo);font-weight:700}
 <h2>¿Dónde importa cada ítem?</h2>
 <p class="sub">Para cada ítem, marca dónde lo consideras relevante al evaluar la calidad de un certamen.</p>
 <p class="nota">Además, marca con <b>★ Vital</b> los 3 ítems que consideras vitales.</p>
-<div id="items"></div>
+<div id="items" class="items"></div>
 </section>
 
 <section>
@@ -220,7 +222,7 @@ function leerBorrador(){ try{ return JSON.parse(localStorage.getItem(KEY)||"null
 function renderItems(){
  $("items").innerHTML = ITEMS.map(([id,t,d],k) => `
  <div class="item" data-id="${id}">
-  <div class="ih"><b>${k+1}. ${esc(t)}</b><small>${esc(d)}</small></div>
+  <div class="ih"><b><span class="num">${k+1}</span><span>${esc(t)}</span></b><small>${esc(d)}</small></div>
   <p class="rel">Es relevante en certámenes de:</p>
   <div class="seg no">${ALC.map(([v,n]) => `<label><input type="radio" name="it_${id}" value="${v}"><span>${n}</span></label>`).join("")}</div>
   <button type="button" class="star" data-star="${id}" aria-pressed="false">☆ Marcar como vital</button>
