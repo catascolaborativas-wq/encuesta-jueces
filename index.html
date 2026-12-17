@@ -27,7 +27,7 @@
 :root{--azul:#06232e;--azul2:#0d3442;--azul3:#164556;--rosa:#e32c6c;--amarillo:#f7c32f;--arena:#d1c9a1;--verde:#1eab9b;--blanco:#fbf8ee}
 *{box-sizing:border-box;min-width:0}
 html{-webkit-text-size-adjust:100%;text-size-adjust:100%}
-body{margin:0;background:var(--azul);color:var(--blanco);font:19px/1.5 "Source Sans 3",system-ui,sans-serif;overflow-x:hidden;overflow-wrap:anywhere;padding-bottom:96px}
+body{margin:0;background:var(--azul);color:var(--blanco);font:19px/1.5 "Source Sans 3",system-ui,sans-serif;overflow-x:hidden;overflow-wrap:anywhere}
 h1,h2{font-family:"Roboto Slab",Georgia,serif;line-height:1.12;margin:0}
 .w{width:100%;max-width:620px;margin:0 auto;padding:0 18px}
 
@@ -37,13 +37,11 @@ header img{width:110px;height:110px;display:block;margin:0 auto 10px}
 h1{font-size:32px;color:var(--amarillo)}
 header p{color:var(--arena);margin:12px auto 0;font-size:19px}
 
-/* Barra superior en pasos 2 en adelante */
-.top{position:sticky;top:0;z-index:5;background:var(--azul);padding:12px 0 10px;border-bottom:1px solid var(--azul3)}
+/* Barra de avance: queda fija arriba al llegar a los ítems */
+.top{position:sticky;top:0;z-index:5;background:var(--azul);padding:10px 0;border-bottom:1px solid var(--azul3)}
 .top .row{display:flex;align-items:center;gap:12px}
-.top img{width:44px;height:44px;flex:none}
 .top .t{flex:1;font-size:17px;color:var(--arena);line-height:1.3}
-.top .t b{color:var(--blanco);font-size:18px;display:block}
-.top .bar{height:8px;background:var(--azul3);border-radius:4px;overflow:hidden;margin-top:10px}
+.top .bar{height:8px;background:var(--azul3);border-radius:4px;overflow:hidden;margin-top:8px}
 .top .bar i{display:block;height:100%;width:0;background:var(--amarillo);transition:width .2s}
 .vit{flex:none;background:var(--azul2);border:1.5px solid var(--rosa);color:var(--blanco);border-radius:20px;padding:4px 12px;font-weight:700;font-size:16px;white-space:nowrap}
 
@@ -67,7 +65,7 @@ textarea{min-height:160px;resize:vertical}
 
 /* Ítems */
 .nota{background:var(--azul);border-left:5px solid var(--rosa);padding:12px 14px;border-radius:8px;font-size:18px;color:var(--arena);margin:0 0 4px}
-.item{border-top:1.5px solid var(--azul3);padding:20px 0 18px}
+.item{border-top:1.5px solid var(--azul3);padding:20px 0 18px;scroll-margin-top:90px}
 .item:first-child{border-top:0;padding-top:6px}
 .ih{margin-bottom:12px}
 .ih b{display:block;font-size:22px;line-height:1.25}
@@ -88,16 +86,12 @@ textarea{min-height:160px;resize:vertical}
 /* Botones */
 .btn{border:0;border-radius:14px;min-height:58px;padding:12px 20px;font:700 20px "Source Sans 3",sans-serif;cursor:pointer}
 .btn.s{background:transparent;color:var(--amarillo);border:2px dashed var(--amarillo);width:100%}
-.btn.p{background:var(--rosa);color:#fff}
+.btn.p{background:var(--rosa);color:#fff;width:100%;font-size:22px;min-height:62px}
 .btn.p:disabled{opacity:.6}
-.btn.b{background:transparent;color:var(--arena);border:2px solid var(--azul3)}
 .btn.g{background:var(--amarillo);color:var(--azul)}
-.nav{position:fixed;left:0;right:0;bottom:0;z-index:6;background:var(--azul);border-top:1px solid var(--azul3);padding:12px 0 calc(12px + env(safe-area-inset-bottom))}
-.nav .w{display:flex;gap:10px}
-.nav .btn.p{flex:1}
 .err{color:#ff8fb3;font-weight:700;font-size:18px;margin:12px 0 0}
 .priv{font-size:17px;color:var(--arena);text-align:center;margin:12px 0 0}
-footer{text-align:center;padding:10px 0 20px;color:var(--arena);font-size:17px}
+footer{text-align:center;padding:24px 0 40px;color:var(--arena);font-size:17px}
 footer a{color:var(--amarillo)}
 #gracias{text-align:center;padding:40px 18px}
 #gracias img{width:110px;height:110px}
@@ -109,24 +103,14 @@ footer a{color:var(--amarillo)}
 </head>
 <body>
 
-<div class="top" id="topBar" hidden><div class="w">
- <div class="row">
-  <img src="logo.png" alt="PodiumBeer" width="44" height="44">
-  <div class="t"><b id="pasoTxt">Paso 2 de 6</b><span id="progTxt">0 de 13 ítems respondidos</span></div>
-  <span class="vit" id="claveTxt">★ 0/3</span>
- </div>
- <div class="bar"><i id="progBar"></i></div>
-</div></div>
-
-<main class="w" id="form">
-
-<!-- PASO 1: portada + datos del juez -->
-<div class="step" data-step="0">
+<main id="form">
+<div class="w">
 <header>
 <img src="logo.png" alt="PodiumBeer" width="110" height="110">
 <h1>¿Qué hace valioso un certamen?</h1>
 <p>Queremos rankear los certámenes de cerveza por su <b>calidad</b>. Tu opinión como juez nos dice qué mirar. Toma unos 3 minutos.</p>
 </header>
+
 <section>
 <h2>Tus datos</h2>
 <label class="l" for="nombre">Nombre</label>
@@ -150,30 +134,39 @@ footer a{color:var(--amarillo)}
 </section>
 </div>
 
-<!-- PASOS 2 a 4: ítems (se generan abajo) -->
-<div id="itemSteps"></div>
+<div class="top" id="topBar"><div class="w">
+ <div class="row">
+  <div class="t" id="progTxt">0 de 13 ítems respondidos</div>
+  <span class="vit" id="claveTxt">★ 0/3 vitales</span>
+ </div>
+ <div class="bar"><i id="progBar"></i></div>
+</div></div>
 
-<!-- PASO 5: ítems sugeridos -->
-<div class="step" data-step="4" hidden>
+<div class="w">
+<section>
+<h2>¿Dónde importa cada ítem?</h2>
+<p class="sub">Para cada ítem, marca dónde lo consideras relevante al evaluar la calidad de un certamen.</p>
+<p class="nota">Además, marca con <b>★ Vital</b> los 3 ítems que consideras vitales.</p>
+<div id="items"></div>
+</section>
+
 <section>
 <h2>¿Falta algún ítem?</h2>
 <p class="sub">Sugiere otros ítems y marca dónde aplican. Es opcional.</p>
 <div id="sugs"></div>
 <button type="button" class="btn s" id="addSug">+ Agregar otro ítem</button>
 </section>
-</div>
 
-<!-- PASO 6: Chile + enviar -->
-<div class="step" data-step="5" hidden>
 <section>
 <h2>¿Qué recomendarías para fortalecer los certámenes chilenos?</h2>
 <p class="sub">Es opcional.</p>
 <textarea id="chile" placeholder="Tus sugerencias para los certámenes exclusivamente chilenos"></textarea>
 </section>
+
+<button type="button" class="btn p" id="enviar">Enviar respuestas</button>
+<p class="err" id="err" role="alert"></p>
 <p class="priv">Tus respuestas son solo para el equipo de PodiumBeer.</p>
 </div>
-
-<p class="err" id="err" role="alert"></p>
 </main>
 
 <div class="w" id="gracias" hidden>
@@ -181,13 +174,12 @@ footer a{color:var(--amarillo)}
 <h2>¡Gracias!</h2>
 <p id="gracTxt">Tus respuestas quedaron guardadas.</p>
 <p><button type="button" class="btn g" id="otra">Responder otra encuesta</button></p>
-<footer><p><a id="wa" href="#" target="_blank" rel="noopener">Compartir esta encuesta por WhatsApp</a></p></footer>
 </div>
 
-<nav class="nav" id="nav"><div class="w">
-<button type="button" class="btn b" id="atras" hidden>← Atrás</button>
-<button type="button" class="btn p" id="sig">Comenzar →</button>
-</div></nav>
+<footer class="w">
+<p><a id="wa" href="#" target="_blank" rel="noopener">Compartir esta encuesta por WhatsApp</a></p>
+<p>PodiumBeer</p>
+</footer>
 
 <script>
 {
@@ -212,37 +204,26 @@ const ITEMS = [
  ["guia","Guía de estilos que usa","BJCP, Brewers Association u otra"],
  ["organizador","Quién organiza","Gremio, asociación o empresa"]
 ];
-/* Grupos de ítems por pantalla: 5 + 4 + 4 */
-const GRUPOS = [[0,5],[5,9],[9,13]];
-const TOTAL_PASOS = 2 + GRUPOS.length + 1; // datos + grupos + sugeridos + Chile
 const ALC = [["mundo","Todo el mundo"],["latam","LATAM (incluye Chile)"],["chile","Solo Chile"],["no","No relevante"]];
 const ALC_SUG = ALC.slice(0,3);
 const MAXC = 3;
 const $ = i => document.getElementById(i);
 const esc = s => String(s ?? "").replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 
-let resp = {}, clave = [], sugs = [{texto:"",alcance:""}], paso = 0;
+let resp = {}, clave = [], sugs = [{texto:"",alcance:""}];
 
 /* borrador local por si se cierra la página */
 const KEY = "pb_encuesta_jueces_borrador";
-function guardarBorrador(){ try{ localStorage.setItem(KEY, JSON.stringify({nombre:$("nombre").value,tipo:tipoSel(),rango:$("rango").value,otro:$("otro").value,resp,clave,sugs,chile:$("chile").value,paso})) }catch(e){} }
+function guardarBorrador(){ try{ localStorage.setItem(KEY, JSON.stringify({nombre:$("nombre").value,tipo:tipoSel(),rango:$("rango").value,otro:$("otro").value,resp,clave,sugs,chile:$("chile").value})) }catch(e){} }
 function leerBorrador(){ try{ return JSON.parse(localStorage.getItem(KEY)||"null") }catch(e){ return null } }
 
 function renderItems(){
- $("itemSteps").innerHTML = GRUPOS.map(([a,z],g) => `
- <div class="step" data-step="${g+1}" hidden>
- <section>
-  <h2>¿Dónde importa cada ítem?</h2>
-  <p class="sub">Ítems ${a+1} a ${z} de ${ITEMS.length}. Marca dónde lo consideras relevante al evaluar la calidad de un certamen.</p>
-  ${g===0?`<p class="nota">Además, marca con <b>★ Vital</b> los 3 ítems que consideras vitales (en toda la encuesta).</p>`:""}
-  <div class="items">${ITEMS.slice(a,z).map(([id,t,d],k) => `
-  <div class="item" data-id="${id}">
-   <div class="ih"><b>${a+k+1}. ${esc(t)}</b><small>${esc(d)}</small></div>
-   <p class="rel">Es relevante en certámenes de:</p>
-   <div class="seg no">${ALC.map(([v,n]) => `<label><input type="radio" name="it_${id}" value="${v}"><span>${n}</span></label>`).join("")}</div>
-   <button type="button" class="star" data-star="${id}" aria-pressed="false">☆ Marcar como vital</button>
-  </div>`).join("")}</div>
- </section>
+ $("items").innerHTML = ITEMS.map(([id,t,d],k) => `
+ <div class="item" data-id="${id}">
+  <div class="ih"><b>${k+1}. ${esc(t)}</b><small>${esc(d)}</small></div>
+  <p class="rel">Es relevante en certámenes de:</p>
+  <div class="seg no">${ALC.map(([v,n]) => `<label><input type="radio" name="it_${id}" value="${v}"><span>${n}</span></label>`).join("")}</div>
+  <button type="button" class="star" data-star="${id}" aria-pressed="false">☆ Marcar como vital</button>
  </div>`).join("");
 }
 function renderSugs(){
@@ -264,64 +245,19 @@ function syncItems(){
  });
  const n = Object.keys(resp).length;
  $("progTxt").textContent = `${n} de ${ITEMS.length} ítems respondidos`;
- $("claveTxt").textContent = `★ ${clave.length}/${MAXC}`;
+ $("claveTxt").textContent = `★ ${clave.length}/${MAXC} vitales`;
+ $("progBar").style.width = (n/ITEMS.length*100) + "%";
 }
 function tipoSel(){ const r = document.querySelector('input[name="tipo"]:checked'); return r ? r.value : ""; }
 function syncTipo(){ const t = tipoSel(); $("bjcpBox").hidden = t !== "Juez BJCP"; $("otroBox").hidden = t !== "Otro tipo de juez"; }
 
-/* Navegación por pasos */
-function mostrar(p, scroll=true){
- paso = Math.max(0, Math.min(TOTAL_PASOS-1, p));
- document.querySelectorAll(".step").forEach(s => s.hidden = +s.dataset.step !== paso);
- $("topBar").hidden = paso === 0;
- $("pasoTxt").textContent = `Paso ${paso+1} de ${TOTAL_PASOS}`;
- $("progBar").style.width = (paso/(TOTAL_PASOS-1)*100) + "%";
- $("atras").hidden = paso === 0;
- const ult = paso === TOTAL_PASOS-1;
- $("sig").textContent = paso === 0 ? "Comenzar →" : ult ? "Enviar respuestas" : "Siguiente →";
- $("err").textContent = "";
- if (scroll) window.scrollTo(0,0);
-}
-function validarPaso(p){
- if (p === 0){
-  if (!$("nombre").value.trim()) return ["Falta tu nombre.","nombre"];
-  const t = tipoSel();
-  if (!t) return ["Indica tu tipo de juez: BJCP u otro.","tipoBjcp"];
-  if (t === "Juez BJCP" && !$("rango").value) return ["Elige tu rango BJCP.","rango"];
-  if (t === "Otro tipo de juez" && !$("otro").value.trim()) return ["Cuéntanos qué tipo de juez eres.","otro"];
- }
- if (p >= 1 && p <= GRUPOS.length){
-  const [a,z] = GRUPOS[p-1];
-  const falta = ITEMS.slice(a,z).filter(([id]) => !resp[id]);
-  if (falta.length) return [`Falta marcar: «${falta[0][1]}».`, null, falta[0][0]];
- }
- if (p === GRUPOS.length+1){
-  const sinAlc = sugs.findIndex(s => s.texto.trim() && !s.alcance);
-  if (sinAlc >= 0) return [`Marca dónde aplica el ítem sugerido ${sinAlc+1}.`, null];
- }
- return null;
-}
-function mostrarError(v){
- $("err").textContent = v[0];
- if (v[1]) $(v[1]).focus();
- if (v[2]) document.querySelector(`.item[data-id="${v[2]}"]`)?.scrollIntoView({block:"center"});
- else $("err").scrollIntoView({block:"center"});
-}
-$("sig").addEventListener("click", () => {
- const v = validarPaso(paso);
- if (v){ mostrarError(v); return; }
- if (paso === TOTAL_PASOS-1) enviar();
- else { mostrar(paso+1); guardarBorrador(); }
-});
-$("atras").addEventListener("click", () => { mostrar(paso-1); guardarBorrador(); });
-
-$("itemSteps").addEventListener("change", e => {
+$("items").addEventListener("change", e => {
  const r = e.target; if (r.type !== "radio") return;
  const id = r.name.slice(3); resp[id] = r.value;
  if (r.value === "no") clave = clave.filter(x => x !== id);
  syncItems(); guardarBorrador(); $("err").textContent = "";
 });
-$("itemSteps").addEventListener("click", e => {
+$("items").addEventListener("click", e => {
  const b = e.target.closest("[data-star]"); if (!b || b.disabled) return;
  const id = b.dataset.star;
  clave = clave.includes(id) ? clave.filter(x => x !== id) : [...clave, id];
@@ -334,8 +270,22 @@ $("sugs").addEventListener("change", e => { const r = e.target; if (r.type === "
 $("sugs").addEventListener("click", e => { const b = e.target.closest("[data-del]"); if (!b) return; sugs.splice(+b.dataset.del,1); renderSugs(); guardarBorrador(); });
 $("addSug").addEventListener("click", () => { sugs.push({texto:"",alcance:""}); renderSugs(); guardarBorrador(); const ins = $("sugs").querySelectorAll("input[type=text]"); ins[ins.length-1].focus(); });
 
+function validar(){
+ if (!$("nombre").value.trim()) return ["Falta tu nombre.","nombre"];
+ const t = tipoSel();
+ if (!t) return ["Indica tu tipo de juez: BJCP u otro.","tipoBjcp"];
+ if (t === "Juez BJCP" && !$("rango").value) return ["Elige tu rango BJCP.","rango"];
+ if (t === "Otro tipo de juez" && !$("otro").value.trim()) return ["Cuéntanos qué tipo de juez eres.","otro"];
+ const falta = ITEMS.filter(([id]) => !resp[id]);
+ if (falta.length) return [`Faltan ${falta.length} ítems por marcar (ej.: «${falta[0][1]}»).`, null, falta[0][0]];
+ const sinAlc = sugs.findIndex(s => s.texto.trim() && !s.alcance);
+ if (sinAlc >= 0) return [`Marca dónde aplica el ítem sugerido ${sinAlc+1}.`, null];
+ return null;
+}
+
 async function enviar(){
- for (let p = 0; p < TOTAL_PASOS; p++){ const v = validarPaso(p); if (v){ mostrar(p); mostrarError(v); return; } }
+ const v = validar();
+ if (v){ $("err").textContent = v[0]; if (v[1]) $(v[1]).focus(); if (v[2]) document.querySelector(`.item[data-id="${v[2]}"]`)?.scrollIntoView({block:"start"}); return; }
  const t = tipoSel();
  const fila = {
   nombre: $("nombre").value.trim(),
@@ -347,24 +297,25 @@ async function enviar(){
   items_sugeridos: sugs.filter(s => s.texto.trim()).map(s => ({texto:s.texto.trim(), alcance:s.alcance})),
   sugerencias_chile: $("chile").value.trim() || null
  };
- $("sig").disabled = true; $("sig").textContent = "Enviando…"; $("err").textContent = "";
+ $("enviar").disabled = true; $("enviar").textContent = "Enviando…"; $("err").textContent = "";
  try{
   const r = await fetch(`${SUPABASE_URL}/rest/v1/${TABLA}`, {method:"POST", headers:Object.assign({"apikey":SUPABASE_ANON_KEY,"Content-Type":"application/json","Prefer":"return=minimal"}, SUPABASE_ANON_KEY.startsWith("eyJ") ? {"Authorization":"Bearer "+SUPABASE_ANON_KEY} : {}), body:JSON.stringify(fila)});
   if (!r.ok) throw new Error("HTTP " + r.status);
   try{ localStorage.removeItem(KEY) }catch(e){}
   $("gracTxt").textContent = `Gracias, ${fila.nombre}. Tus respuestas quedaron guardadas.`;
-  $("form").hidden = true; $("topBar").hidden = true; $("nav").hidden = true; $("gracias").hidden = false; window.scrollTo(0,0);
+  $("form").hidden = true; $("gracias").hidden = false; window.scrollTo(0,0);
  }catch(e){
   $("err").textContent = "No se pudo enviar (¿sin conexión?). Tus respuestas siguen aquí: vuelve a intentar en un momento.";
  }
- $("sig").disabled = false; $("sig").textContent = "Enviar respuestas";
+ $("enviar").disabled = false; $("enviar").textContent = "Enviar respuestas";
 }
+$("enviar").addEventListener("click", enviar);
 $("otra").addEventListener("click", () => {
  resp = {}; clave = []; sugs = [{texto:"",alcance:""}];
  ["nombre","rango","otro","chile"].forEach(i => $(i).value = "");
  document.querySelectorAll('input[name="tipo"]').forEach(r => r.checked = false);
  syncTipo(); renderItems(); renderSugs(); syncItems();
- $("gracias").hidden = true; $("form").hidden = false; $("nav").hidden = false; mostrar(0);
+ $("gracias").hidden = true; $("form").hidden = false; window.scrollTo(0,0);
 });
 
 $("wa").href = "https://wa.me/?text=" + encodeURIComponent("Encuesta para jueces de PodiumBeer: ¿qué hace valioso un certamen de cerveza? Son 3 minutos: " + location.href.split("#")[0]);
@@ -376,9 +327,8 @@ if (b){
  $("nombre").value = b.nombre||""; $("rango").value = b.rango||""; $("otro").value = b.otro||""; $("chile").value = b.chile||"";
  document.querySelectorAll('input[name="tipo"]').forEach(r => r.checked = r.value === b.tipo);
  resp = b.resp||{}; clave = b.clave||[]; sugs = (b.sugs&&b.sugs.length)?b.sugs:[{texto:"",alcance:""}];
- paso = +b.paso||0;
 }
-syncTipo(); renderSugs(); syncItems(); mostrar(paso, false);
+syncTipo(); renderSugs(); syncItems();
 }
 </script>
 </body>
