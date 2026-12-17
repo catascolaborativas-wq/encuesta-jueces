@@ -8,6 +8,18 @@
 <meta property="og:title" content="PodiumBeer · ¿Qué hace valioso un certamen?">
 <meta property="og:description" content="Encuesta para jueces: 3 minutos.">
 <link rel="icon" href="logo.png">
+<script>
+/* Si el celular abre la página en modo «Sitio para computadoras» (ancho falso ~980px),
+   se agranda todo para que se vea al tamaño real de la pantalla. */
+(function(){
+ function ajustar(){
+  var d = document.documentElement, sw = Math.min(screen.width, screen.height) <= 800 ? screen.width : 0;
+  d.style.zoom = "";
+  if (sw && window.innerWidth > sw * 1.25) d.style.zoom = (window.innerWidth / sw).toFixed(3);
+ }
+ ajustar(); addEventListener("resize", ajustar); addEventListener("orientationchange", ajustar);
+})();
+</script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Roboto+Slab:wght@700;800&family=Source+Sans+3:wght@400;600;700&display=swap" rel="stylesheet">
 <style>
