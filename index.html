@@ -1,0 +1,298 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>PodiumBeer · ¿Qué hace valioso un certamen?</title>
+<meta name="description" content="Encuesta breve para jueces de cerveza: qué ítems importan al rankear la calidad de un certamen, en el mundo, en LATAM y en Chile.">
+<meta property="og:title" content="PodiumBeer · ¿Qué hace valioso un certamen?">
+<meta property="og:description" content="Encuesta para jueces: 3 minutos.">
+<link rel="icon" href="logo.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Roboto+Slab:wght@700;800&family=Source+Sans+3:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+/* Colores del Kit de Marca */
+:root{--azul:#06232e;--azul2:#0d3442;--azul3:#164556;--rosa:#e32c6c;--amarillo:#f7c32f;--arena:#d1c9a1;--verde:#1eab9b;--blanco:#fbf8ee}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--azul);color:var(--blanco);font:17px/1.5 "Source Sans 3",system-ui,sans-serif;overflow-x:clip}
+h1,h2{font-family:"Roboto Slab",Georgia,serif;line-height:1.08;margin:0}
+.w{max-width:760px;margin:auto;padding:0 16px}
+header{padding:22px 0 10px;text-align:center}
+header img{width:132px;height:132px;display:block;margin:0 auto 8px}
+h1{font-size:clamp(28px,7vw,42px);color:var(--amarillo)}
+header p{color:var(--arena);margin:10px auto 0;max-width:52ch}
+.prog{position:sticky;top:0;z-index:5;background:var(--azul);padding:10px 0;border-bottom:1px solid var(--azul3)}
+.prog .t{display:flex;justify-content:space-between;font-size:14px;color:var(--arena)}
+.prog .bar{height:8px;background:var(--azul3);border-radius:4px;overflow:hidden;margin-top:6px}
+.prog .bar i{display:block;height:100%;width:0;background:var(--amarillo);transition:width .2s}
+section{background:var(--azul2);border-radius:14px;padding:18px 16px;margin:16px 0}
+h2{font-size:24px;color:var(--amarillo);margin-bottom:4px}
+.sub{color:var(--arena);font-size:15px;margin:0 0 14px}
+label.l{display:block;font-weight:700;margin:12px 0 6px}
+input[type=text],select,textarea{width:100%;font:17px "Source Sans 3",sans-serif;padding:11px 12px;border:1px solid var(--azul3);border-radius:10px;background:var(--azul);color:var(--blanco);min-height:48px}
+textarea{min-height:96px;resize:vertical}
+::placeholder{color:#8fa3a8}
+:focus-visible{outline:3px solid var(--amarillo);outline-offset:2px}
+.seg{display:flex;flex-wrap:wrap;gap:8px}
+.seg label{flex:1 1 140px;position:relative;cursor:pointer}
+.seg input{position:absolute;opacity:0;pointer-events:none}
+.seg span{display:flex;align-items:center;justify-content:center;text-align:center;min-height:48px;padding:8px 10px;border:1.5px solid var(--azul3);border-radius:10px;background:var(--azul);font-weight:600;font-size:16px;line-height:1.15}
+.seg input:checked+span{background:var(--amarillo);border-color:var(--amarillo);color:var(--azul)}
+.seg input:focus-visible+span{outline:3px solid var(--arena);outline-offset:2px}
+.seg.no input[value=no]:checked+span{background:var(--azul3);border-color:var(--arena);color:var(--arena)}
+.item{border-top:1px solid var(--azul3);padding:14px 0}
+.item:first-of-type{border-top:0}
+.ih{display:flex;gap:10px;align-items:flex-start;margin-bottom:10px}
+.ih .n{flex:1}
+.ih b{display:block;font-size:18px}
+.ih small{display:block;color:var(--arena);font-size:14px}
+.star{flex:none;border:1.5px solid var(--azul3);background:var(--azul);color:var(--arena);border-radius:10px;min-height:44px;padding:6px 12px;font:600 14px "Source Sans 3",sans-serif;cursor:pointer;white-space:nowrap}
+.star[aria-pressed=true]{background:var(--rosa);border-color:var(--rosa);color:#fff}
+.star:disabled{opacity:.35;cursor:default}
+.item .seg label{flex:1 1 100px}
+.item .seg span{font-size:15px;min-height:44px}
+.nota{background:var(--azul);border-left:4px solid var(--rosa);padding:10px 12px;border-radius:6px;font-size:15px;color:var(--arena);margin:0 0 6px}
+.sug{border:1px solid var(--azul3);border-radius:12px;padding:12px;margin:10px 0;background:var(--azul)}
+.sug .top{display:flex;gap:8px;align-items:center;margin-bottom:8px}
+.sug .top b{flex:1;color:var(--arena);font-size:15px}
+.x{border:0;background:transparent;color:var(--arena);font:600 15px "Source Sans 3",sans-serif;min-height:44px;padding:0 8px;cursor:pointer;text-decoration:underline}
+.sug .seg span{background:var(--azul2)}
+.btn{border:0;border-radius:12px;min-height:50px;padding:12px 20px;font:700 17px "Source Sans 3",sans-serif;cursor:pointer}
+.btn.s{background:transparent;color:var(--amarillo);border:1.5px dashed var(--amarillo);width:100%}
+.btn.p{background:var(--rosa);color:#fff;width:100%;font-size:20px;min-height:58px}
+.btn.p:disabled{opacity:.6}
+.btn.g{background:var(--amarillo);color:var(--azul)}
+.err{color:#ff8fb3;font-weight:600;margin:10px 0 0}
+.priv{font-size:14px;color:var(--arena);text-align:center;margin:10px 0 0}
+footer{text-align:center;padding:24px 0 40px;color:var(--arena);font-size:14px}
+footer a{color:var(--amarillo)}
+#gracias{text-align:center;padding:30px 16px}
+#gracias h2{font-size:34px}
+#gracias p{color:var(--arena)}
+[hidden]{display:none!important}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+</head>
+<body>
+<header class="w">
+<img src="logo.png" alt="PodiumBeer" width="132" height="132">
+<h1>¿Qué hace valioso un certamen?</h1>
+<p>Queremos rankear los certámenes de cerveza por su <b>calidad</b>. Tu opinión como juez nos dice qué mirar. Toma unos 3 minutos.</p>
+</header>
+
+<div class="prog" id="progWrap"><div class="w">
+<div class="t"><span id="progTxt">0 de 13 ítems respondidos</span><span id="claveTxt">0 de 3 vitales</span></div>
+<div class="bar"><i id="progBar"></i></div>
+</div></div>
+
+<main class="w" id="form">
+<section>
+<h2>Tus datos</h2>
+<label class="l" for="nombre">Nombre</label>
+<input type="text" id="nombre" autocomplete="name" placeholder="Nombre y apellido">
+<label class="l">Tipo de juez</label>
+<div class="seg" id="tipo">
+<label><input type="radio" name="tipo" id="tipoBjcp" value="Juez BJCP"><span>Juez BJCP</span></label>
+<label><input type="radio" name="tipo" id="tipoOtro" value="Otro tipo de juez"><span>Otro tipo de juez</span></label>
+</div>
+<div id="bjcpBox" hidden>
+<label class="l" for="rango">Rango BJCP</label>
+<select id="rango">
+<option value="">Elige tu rango</option>
+<option>Aprendiz / Provisional</option><option>Reconocido</option><option>Certificado</option><option>Nacional</option><option>Maestro</option><option>Gran Maestro</option><option>Honorario</option>
+</select>
+</div>
+<div id="otroBox" hidden>
+<label class="l" for="otro">¿Qué tipo de juez?</label>
+<input type="text" id="otro" placeholder="Ej.: otra certificación, juez de un certamen específico…">
+</div>
+</section>
+
+<section>
+<h2>¿Dónde importa cada ítem?</h2>
+<p class="sub">Para cada ítem, marca dónde lo consideras relevante al evaluar la calidad de un certamen.</p>
+<p class="nota">Además, marca con <b>★ Vital</b> los 3 ítems que consideras vitales.</p>
+<div id="items"></div>
+</section>
+
+<section>
+<h2>¿Falta algún ítem?</h2>
+<p class="sub">Sugiere otros ítems y marca dónde aplican. Puedes agregar todos los que quieras.</p>
+<div id="sugs"></div>
+<button type="button" class="btn s" id="addSug">+ Agregar otro ítem</button>
+</section>
+
+<section>
+<h2>Certámenes chilenos</h2>
+<p class="sub">Queremos fortalecerlos y posicionarlos. ¿Qué les recomendarías?</p>
+<textarea id="chile" placeholder="Tus sugerencias para los certámenes exclusivamente chilenos"></textarea>
+</section>
+
+<button type="button" class="btn p" id="enviar">Enviar respuestas</button>
+<p class="err" id="err" role="alert"></p>
+<p class="priv">Tus respuestas son solo para el equipo de PodiumBeer.</p>
+</main>
+
+<div class="w" id="gracias" hidden>
+<h2>¡Gracias!</h2>
+<p id="gracTxt">Tus respuestas quedaron guardadas.</p>
+<p><button type="button" class="btn g" id="otra">Responder otra encuesta</button></p>
+</div>
+
+<footer class="w">
+<p><a id="wa" href="#" target="_blank" rel="noopener">Compartir esta encuesta por WhatsApp</a></p>
+<p>PodiumBeer</p>
+</footer>
+
+<script>
+{
+/* ====== CONFIGURACIÓN SUPABASE (pegar aquí la URL y la clave pública "anon") ====== */
+const SUPABASE_URL = "https://llispwmxqtssrdcuyppm.supabase.co";
+const SUPABASE_ANON_KEY = "sb_publishable_Vh7ZMjU9slqCvj5WU2DXpQ_b6RwYeVm";
+const TABLA = "respuestas_jueces";
+/* ================================================================================ */
+
+const ITEMS = [
+ ["antiguedad","Antigüedad del certamen","Años y ediciones realizadas"],
+ ["prensa","Visibilidad en prensa","Cobertura en medios nacionales o internacionales"],
+ ["muestras","Número de muestras inscritas","Cuántas cervezas compiten"],
+ ["jueces_total","Cantidad de jueces","Tamaño del panel"],
+ ["jueces_extranjeros","Jueces extranjeros vs locales","Proporción de jueces de otros países"],
+ ["certificacion","Rango o certificación de los jueces","BJCP u otra certificación"],
+ ["alcance","Alcance internacional","Países de las cervecerías participantes"],
+ ["foco","Foco en cerveza","Solo cerveza, o también sidra, hidromiel, etc."],
+ ["exigencia","Exigencia al premiar","Deja categorías sin medalla si no hay nivel"],
+ ["feedback","Feedback escrito al cervecero","Hojas de evaluación con comentarios"],
+ ["ciegas","Cata a ciegas","Los jueces no saben qué cerveza evalúan"],
+ ["guia","Guía de estilos que usa","BJCP, Brewers Association u otra"],
+ ["organizador","Quién organiza","Gremio, asociación o empresa"]
+];
+const ALC = [["mundo","Todo el mundo"],["latam","LATAM (incluye Chile)"],["chile","Solo Chile"],["no","No relevante"]];
+const ALC_SUG = ALC.slice(0,3);
+const MAXC = 3;
+const $ = i => document.getElementById(i);
+const esc = s => String(s ?? "").replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+
+let resp = {}, clave = [], sugs = [{texto:"",alcance:""}];
+
+/* borrador local por si se cierra la página */
+const KEY = "pb_encuesta_jueces_borrador";
+function guardarBorrador(){ try{ localStorage.setItem(KEY, JSON.stringify({nombre:$("nombre").value,tipo:tipoSel(),rango:$("rango").value,otro:$("otro").value,resp,clave,sugs,chile:$("chile").value})) }catch(e){} }
+function leerBorrador(){ try{ return JSON.parse(localStorage.getItem(KEY)||"null") }catch(e){ return null } }
+
+function renderItems(){
+ $("items").innerHTML = ITEMS.map(([id,t,d]) => `
+ <div class="item" data-id="${id}">
+  <div class="ih"><span class="n"><b>${esc(t)}</b><small>${esc(d)}</small></span>
+  <button type="button" class="star" data-star="${id}" aria-pressed="false">☆ Vital</button></div>
+  <div class="seg no">${ALC.map(([v,n]) => `<label><input type="radio" name="it_${id}" value="${v}"><span>${n}</span></label>`).join("")}</div>
+ </div>`).join("");
+}
+function renderSugs(){
+ $("sugs").innerHTML = sugs.map((s,i) => `
+ <div class="sug" data-i="${i}">
+  <div class="top"><b>Ítem sugerido ${i+1}</b>${sugs.length>1?`<button type="button" class="x" data-del="${i}">Quitar</button>`:""}</div>
+  <input type="text" data-txt="${i}" placeholder="Escribe el ítem que propones" value="${esc(s.texto)}">
+  <div class="seg" style="margin-top:8px">${ALC_SUG.map(([v,n]) => `<label><input type="radio" name="sg_${i}" value="${v}" ${s.alcance===v?"checked":""}><span>${n}</span></label>`).join("")}</div>
+ </div>`).join("");
+}
+function syncItems(){
+ ITEMS.forEach(([id]) => {
+  const v = resp[id];
+  document.querySelectorAll(`input[name="it_${id}"]`).forEach(r => r.checked = r.value === v);
+  const b = document.querySelector(`[data-star="${id}"]`);
+  const on = clave.includes(id);
+  b.setAttribute("aria-pressed", on); b.textContent = on ? "★ Vital" : "☆ Vital";
+  b.disabled = v === "no" || (!on && clave.length >= MAXC);
+ });
+ const n = Object.keys(resp).length;
+ $("progTxt").textContent = `${n} de ${ITEMS.length} ítems respondidos`;
+ $("claveTxt").textContent = `${clave.length} de ${MAXC} vitales`;
+ $("progBar").style.width = (n/ITEMS.length*100) + "%";
+}
+function tipoSel(){ const r = document.querySelector('input[name="tipo"]:checked'); return r ? r.value : ""; }
+function syncTipo(){ const t = tipoSel(); $("bjcpBox").hidden = t !== "Juez BJCP"; $("otroBox").hidden = t !== "Otro tipo de juez"; }
+
+$("items").addEventListener("change", e => {
+ const r = e.target; if (r.type !== "radio") return;
+ const id = r.name.slice(3); resp[id] = r.value;
+ if (r.value === "no") clave = clave.filter(x => x !== id);
+ syncItems(); guardarBorrador(); $("err").textContent = "";
+});
+$("items").addEventListener("click", e => {
+ const b = e.target.closest("[data-star]"); if (!b || b.disabled) return;
+ const id = b.dataset.star;
+ clave = clave.includes(id) ? clave.filter(x => x !== id) : [...clave, id];
+ syncItems(); guardarBorrador();
+});
+$("tipo").addEventListener("change", () => { syncTipo(); guardarBorrador(); });
+["nombre","rango","otro","chile"].forEach(i => $(i).addEventListener("input", guardarBorrador));
+$("sugs").addEventListener("input", e => { const i = e.target.dataset.txt; if (i !== undefined){ sugs[+i].texto = e.target.value; guardarBorrador(); } });
+$("sugs").addEventListener("change", e => { const r = e.target; if (r.type === "radio"){ sugs[+r.name.slice(3)].alcance = r.value; guardarBorrador(); } });
+$("sugs").addEventListener("click", e => { const b = e.target.closest("[data-del]"); if (!b) return; sugs.splice(+b.dataset.del,1); renderSugs(); guardarBorrador(); });
+$("addSug").addEventListener("click", () => { sugs.push({texto:"",alcance:""}); renderSugs(); guardarBorrador(); const ins = $("sugs").querySelectorAll("input[type=text]"); ins[ins.length-1].focus(); });
+
+function validar(){
+ if (!$("nombre").value.trim()) return ["Falta tu nombre.","nombre"];
+ const t = tipoSel();
+ if (!t) return ["Indica tu tipo de juez: BJCP u otro.","tipoBjcp"];
+ if (t === "Juez BJCP" && !$("rango").value) return ["Elige tu rango BJCP.","rango"];
+ if (t === "Otro tipo de juez" && !$("otro").value.trim()) return ["Cuéntanos qué tipo de juez eres.","otro"];
+ const falta = ITEMS.filter(([id]) => !resp[id]);
+ if (falta.length) return [`Faltan ${falta.length} ítems por marcar (ej.: «${falta[0][1]}»).`, null, falta[0][0]];
+ const sinAlc = sugs.findIndex(s => s.texto.trim() && !s.alcance);
+ if (sinAlc >= 0) return [`Marca dónde aplica el ítem sugerido ${sinAlc+1}.`, null];
+ return null;
+}
+
+async function enviar(){
+ const v = validar();
+ if (v){ $("err").textContent = v[0]; if (v[1]) $(v[1]).focus(); if (v[2]) document.querySelector(`.item[data-id="${v[2]}"]`)?.scrollIntoView({block:"center"}); return; }
+ const t = tipoSel();
+ const fila = {
+  nombre: $("nombre").value.trim(),
+  tipo_juez: t,
+  rango_bjcp: t === "Juez BJCP" ? $("rango").value : null,
+  otro_tipo_juez: t === "Otro tipo de juez" ? $("otro").value.trim() : null,
+  items: resp,
+  items_vitales: clave,
+  items_sugeridos: sugs.filter(s => s.texto.trim()).map(s => ({texto:s.texto.trim(), alcance:s.alcance})),
+  sugerencias_chile: $("chile").value.trim() || null
+ };
+ if (!SUPABASE_URL || !SUPABASE_ANON_KEY){ $("err").textContent = "La encuesta aún no está conectada a la base de datos."; return; }
+ $("enviar").disabled = true; $("enviar").textContent = "Enviando…"; $("err").textContent = "";
+ try{
+  const r = await fetch(`${SUPABASE_URL}/rest/v1/${TABLA}`, {method:"POST", headers:Object.assign({"apikey":SUPABASE_ANON_KEY,"Content-Type":"application/json","Prefer":"return=minimal"}, SUPABASE_ANON_KEY.startsWith("eyJ") ? {"Authorization":"Bearer "+SUPABASE_ANON_KEY} : {}), body:JSON.stringify(fila)});
+  if (!r.ok) throw new Error("HTTP " + r.status);
+  try{ localStorage.removeItem(KEY) }catch(e){}
+  $("gracTxt").textContent = `Gracias, ${fila.nombre}. Tus respuestas quedaron guardadas.`;
+  $("form").hidden = true; $("progWrap").hidden = true; $("gracias").hidden = false; window.scrollTo(0,0);
+ }catch(e){
+  $("err").textContent = "No se pudo enviar (¿sin conexión?). Tus respuestas siguen aquí: vuelve a intentar en un momento.";
+ }
+ $("enviar").disabled = false; $("enviar").textContent = "Enviar respuestas";
+}
+$("enviar").addEventListener("click", enviar);
+$("otra").addEventListener("click", () => {
+ resp = {}; clave = []; sugs = [{texto:"",alcance:""}];
+ ["nombre","rango","otro","chile"].forEach(i => $(i).value = "");
+ document.querySelectorAll('input[name="tipo"]').forEach(r => r.checked = false);
+ syncTipo(); renderItems(); renderSugs(); syncItems();
+ $("gracias").hidden = true; $("form").hidden = false; $("progWrap").hidden = false; window.scrollTo(0,0);
+});
+
+$("wa").href = "https://wa.me/?text=" + encodeURIComponent("Encuesta para jueces de PodiumBeer: ¿qué hace valioso un certamen de cerveza? Son 3 minutos: " + location.href.split("#")[0]);
+
+/* inicio */
+renderItems();
+const b = leerBorrador();
+if (b){
+ $("nombre").value = b.nombre||""; $("rango").value = b.rango||""; $("otro").value = b.otro||""; $("chile").value = b.chile||"";
+ document.querySelectorAll('input[name="tipo"]').forEach(r => r.checked = r.value === b.tipo);
+ resp = b.resp||{}; clave = b.clave||[]; sugs = (b.sugs&&b.sugs.length)?b.sugs:[{texto:"",alcance:""}];
+}
+syncTipo(); renderSugs(); syncItems();
+}
+</script>
+</body>
+</html>
